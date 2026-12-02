@@ -6,9 +6,13 @@ static site. It uses the console's tokens (warm neutrals, one plum accent, Geist
 
 ## Structure
 
-- `src/pages/index.astro`: the page: hero, how it works, what to expect, who it is for, how to start.
+- `src/i18n.ts`: every text of the page, in English and Spanish. Edit both when a text changes.
+- `src/pages/index.astro` (English, the default, at `/scrinium/`) and `src/pages/es/index.astro`
+  (Spanish, at `/scrinium/es/`): each renders the page in its language. A link in the header and the
+  footer switches between them, and `hreflang` links tell search engines both exist.
+- `src/components/Landing.astro`: the page: hero, how it works, what to expect, who it is for, how to start.
 - `src/components/RuleCard.astro`: the hero example, three lines of code and the rule written from them.
-- `src/components/Story.astro`: "Cómo funciona", one rule told in four steps (read, write, decide,
+- `src/components/Story.astro`: "How it works", one rule told in four steps (read, write, decide,
   watch); the stage on the right follows the step in view. Without JavaScript every step still reads in order.
 - `src/styles/global.css`: tokens for light and dark, taken from `ui/src/index.css`.
 

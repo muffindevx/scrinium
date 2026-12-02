@@ -1,33 +1,15 @@
 ---
-// "Cómo funciona" told with one rule: the stage on the right changes as each step scrolls by.
+// "How it works" told with one rule: the stage on the right changes as each step scrolls by.
 // Without JavaScript every step is still read in order and the stage shows the verified rule.
-const steps = [
-  {
-    n: "01",
-    title: "Lee tu código, en tu equipo",
-    text: "Scrinium recorre el repositorio y encuentra dónde decide: condiciones, umbrales, tablas, validaciones. El código no sale de tu máquina, salvo que elijas un proveedor externo para escribir las reglas.",
-  },
-  {
-    n: "02",
-    title: "Escribe la regla, con su cita",
-    text: "Un modelo, local o el tuyo, redacta cada decisión como una frase que entiende todo el equipo, y la ata a la línea exacta. Si el número de la frase no está en el código, la propuesta no entra.",
-  },
-  {
-    n: "03",
-    title: "Una persona decide",
-    text: "Las propuestas llegan a una bandeja, lo urgente primero: dinero, permisos y seguridad. Confirmas o descartas. Lo que confirmas queda como regla verificada.",
-  },
-  {
-    n: "04",
-    title: "Avisa cuando el código cambia",
-    text: "Si alguien sube el umbral de 100 a 150, la regla verificada se marca para revisar, y scrinium check lo dice en la integración continua antes de fusionar.",
-  },
-]
----
-<section class="story" id="como-funciona" aria-labelledby="story-title">
+import { type Lang, TEXT } from "../i18n"
+
+interface Props { lang: Lang }
+const t = TEXT[Astro.props.lang].story
+const steps = t.steps.map((step, index) => ({ n: `0${index + 1}`, ...step }))---
+<section class="story" id="how-it-works" aria-labelledby="story-title">
   <div class="wrap">
-    <p class="eyebrow">Cómo funciona</p>
-    <h2 id="story-title">Una regla, de principio a fin.</h2>
+    <p class="eyebrow">{t.eyebrow}</p>
+    <h2 id="story-title">{t.title}</h2>
   </div>
   <div class="wrap grid">
     <ol class="steps">
@@ -44,9 +26,9 @@ const steps = [
         <div class="progress">
           <span class="dots"><i></i><i></i><i></i><i></i></span>
           <span class="label">
-            <b data-for="1">Lee</b><b data-for="2">Escribe</b><b data-for="3">Decides</b><b data-for="4">Vigila</b>
+            {t.labels.map((label, index) => <b data-for={index + 1}>{label}</b>)}
           </span>
-          <span class="count">Paso <b data-for="1">1</b><b data-for="2">2</b><b data-for="3">3</b><b data-for="4">4</b> de 4</span>
+          <span class="count">{t.stepOf[0]} <b data-for="1">1</b><b data-for="2">2</b><b data-for="3">3</b><b data-for="4">4</b> {t.stepOf[1]}</span>
         </div>
         <div class="code">
           <div class="row"><span class="ln">40</span><span class="mark"></span><span><i class="kw">if</i> (tier === <i class="str">"pro"</i> &amp;&amp; subtotal &gt;= <i class="num flip"><i class="old">100</i><i class="new">150</i></i>) {"{"}</span></div>
@@ -55,21 +37,21 @@ const steps = [
           <div class="row"><span class="ln">43</span><span class="mark"></span><span><i class="kw">if</i> (order.items.length &gt; <i class="num">50</i>) {"{"}</span></div>
           <div class="row"><span class="ln">44</span><span class="mark"></span><span>  <i class="kw">throw</i> <i class="kw">new</i> TooManyItems()</span></div>
         </div>
-        <div class="found"><b>2 decisiones</b> encontradas en <code>discount.ts</code></div>
+        <div class="found"><b>{t.found[0]}</b> {t.found[1]} <code>discount.ts</code></div>
         <div class="rule">
           <div class="rule-top">
-            <span class="rule-label">Regla de negocio</span>
-            <span class="badge proposed">Propuesta</span>
-            <span class="badge verified">✓ Verificada</span>
-            <span class="badge changed">⚠ Su código cambió</span>
+            <span class="rule-label">{t.ruleLabel}</span>
+            <span class="badge proposed">{t.proposed}</span>
+            <span class="badge verified">{t.verified}</span>
+            <span class="badge changed">{t.changed}</span>
           </div>
-          <p>Los clientes Pro tienen un 15 % de descuento en pedidos de <b>100 €</b> o más.</p>
-          <span class="cite">discount.ts · línea 41</span>
+          <p>{t.rule[0]}<b>{t.rule[1]}</b>{t.rule[2]}</p>
+          <span class="cite">{t.cite}</span>
           <div class="review">
-            <span class="ok">Correcta</span><span class="no">Descartar</span>
+            <span class="ok">{t.ok}</span><span class="no">{t.no}</span>
           </div>
         </div>
-        <div class="ci"><code>$ scrinium check</code><span>✗ 1 regla verificada cambió de valor: 100 → 150</span></div>
+        <div class="ci"><code>$ scrinium check</code><span>{t.ci}</span></div>
       </div>
     </div>
   </div>

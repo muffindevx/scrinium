@@ -1,8 +1,12 @@
 ---
 // The hero's example: three lines of code, the decision in them, and the rule written from it,
 // with the citation that leads back. The same example walks through the whole page.
+import { type Lang, TEXT } from "../i18n"
+
+interface Props { lang: Lang }
+const t = TEXT[Astro.props.lang].card
 ---
-<figure class="card" aria-label="Ejemplo: una línea de código y la regla que Scrinium escribe a partir de ella">
+<figure class="card" aria-label={t.label}>
   <header class="file">
     <span class="file-name">discount.ts</span>
     <span class="file-path">src/checkout</span>
@@ -11,14 +15,14 @@
 <span class="ln hl">41</span><span class="hl-line">  <span class="kw">return</span> applyDiscount(subtotal, <span class="num">0.15</span>)</span>
 <span class="ln">42</span>{"}"}</pre>
   <div class="arrow" aria-hidden="true">
-    <span class="down">↓</span><small>Scrinium lo lee y lo escribe en una frase</small>
+    <span class="down">↓</span><small>{t.arrow}</small>
   </div>
   <section class="rule">
-    <p class="rule-label">Regla de negocio</p>
-    <p class="rule-text">Los clientes <b>Pro</b> tienen un <b>15 %</b> de descuento en pedidos de <b>100 €</b> o más.</p>
-    <p class="cite"><span class="dot"></span><code>discount.ts · línea 41</code></p>
+    <p class="rule-label">{t.ruleLabel}</p>
+    <p class="rule-text">{t.rule[0]}<b>{t.rule[1]}</b>{t.rule[2]}<b>{t.rule[3]}</b>{t.rule[4]}<b>{t.rule[5]}</b>{t.rule[6]}</p>
+    <p class="cite"><span class="dot"></span><code>{t.cite}</code></p>
   </section>
-  <figcaption>Cada regla cita la línea que la aplica. Sin cita, no hay regla.</figcaption>
+  <figcaption>{t.caption}</figcaption>
 </figure>
 
 <style>
